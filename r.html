@@ -41,17 +41,18 @@
     <p>The questions are about stability (how firmly an attitude persists), constraint (how much one attitude moves with another), how much of the variation comes from lasting individual differences, short-run change, and measurement noise, how a shock to one attitude spreads across later waves, and how covariates relate to the attitudes. Nepaul and Stern (2026) discuss the General Social Survey results. This page is about estimating the model.</p>
 
       <h2 id="install">Install</h2>
-      <p>You need R 4.0 or newer. On Windows and macOS, CRAN provides a ready-made install, so you do not need a compiler.</p>
+      <p>You need R 4.0 or newer. The package is being reviewed by CRAN. Until it is on CRAN, install it from <a href="https://github.com/NepaulStern/attitudedyn">GitHub</a>. This builds the package on your computer, so you need a C++17 compiler: <a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a> on Windows, the Xcode command line tools on macOS (run <code>xcode-select --install</code> in Terminal), or the usual build tools on Linux. The first line installs the <code>remotes</code> package, which does the download.</p>
     </div>
     <figure class="block">
   <figcaption>R</figcaption>
-  <pre><code class="language-r">install.packages(&quot;attitudedyn&quot;)
+  <pre><code class="language-r">install.packages(&quot;remotes&quot;)
+remotes::install_github(&quot;NepaulStern/attitudedyn&quot;)
 library(attitudedyn)</code></pre>
 </figure>
     <div class="prose">
       <details class="aside">
-        <summary>Linux, and installing without a compiler</summary>
-        <p>On Linux, <code>install.packages("attitudedyn")</code> builds the package on your computer, which needs a C++17 compiler. If you would rather not compile, the <a href="https://packagemanager.posit.co/">Posit Public Package Manager</a> and <a href="https://eddelbuettel.github.io/r2u/">r2u</a> provide ready-made Linux installs. On the Posit site, choose your distribution and use the repository address it shows. r2u does the same for Ubuntu.</p>
+        <summary>Once the package is on CRAN</summary>
+        <p>After CRAN accepts the package, <code>install.packages("attitudedyn")</code> will work, and on Windows and macOS it will not need a compiler. On Linux, <code>install.packages("attitudedyn")</code> builds the package on your computer, which needs a C++17 compiler. If you would rather not compile, the <a href="https://packagemanager.posit.co/">Posit Public Package Manager</a> and <a href="https://eddelbuettel.github.io/r2u/">r2u</a> provide ready-made Linux installs. On the Posit site, choose your distribution and use the repository address it shows. r2u does the same for Ubuntu.</p>
       </details>
       <h2 id="your-data">A survey of your own</h2>
       <p>Put the survey in a data frame with one row per person per wave. <code>id</code> identifies the person and <code>wave</code> identifies the interview. Code each Likert item as the integers 1, 2, 3, and so on, with no skipped code. Leave a skipped item as missing. If someone misses a wave between their first and last interview, keep a row for that wave so the attitude can be carried across it.</p>
@@ -310,6 +311,7 @@ wave_effect[ideology,3]                0.002799</code></pre>
     <div class="wrap">
       <p>Nepaul, Alecia, and Steven Stern. 2026. “A Dynamic Discrete Choice Approach to Attitude Stability and Constraint.” <em>Political Analysis</em> 34: 490–509. <a href="https://doi.org/10.1017/pan.2026.10034">https://doi.org/10.1017/pan.2026.10034</a>.</p>
       <p>Replication data: Nepaul, Alecia, and Steven Stern. 2026. “Replication Data for: A Dynamic Discrete Choice Approach to Attitude Stability and Constraint.” Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/DUCHYS">https://doi.org/10.7910/DVN/DUCHYS</a>.</p>
+      <p>Source code: <a href="https://github.com/NepaulStern/attitudedyn">github.com/NepaulStern/attitudedyn</a>.</p>
       <p>The software <code>attitudedyn</code> is released under the <a href="LICENSE">MIT License</a>. Copyright © 2026 <a href="https://gmihalache.com/">Gabriel Mihalache</a>. The C++/R/Python port, the documentation, and the deployment infrastructure were developed with Grok Bot and Cursor Cloud Agent.</p>
     </div>
   </footer>
